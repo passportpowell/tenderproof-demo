@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how TenderProof catches an outdated deadline and a misleading price in a practice tender. Two simple programs, one scored example.">
+<title>TenderProof · The deadline changed</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#f8f8f3; --card:#fff; --ink:#152e2b; --muted:#495f5b; --line:#c9d4ce;
+  --good:#00634d; --mint:#d9f3e7; --bad:#a1311b; --rose:#fce4da; --focus:#165ec7;
+  --serif:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#101b1b; --card:#192828; --ink:#f4f6ee; --muted:#bbccc8; --line:#425b57;
+    --good:#88eac0; --mint:#163f35; --bad:#ffad98; --rose:#522e28; --focus:#9fc7ff;
+  }
+}
+* {box-sizing:border-box}
+body {margin:0 auto;padding:0 min(5%,3.5rem);max-width:72rem;background:var(--paper);color:var(--ink);
+  font:1.0625rem/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+header,footer,.brand,summary,.advice {display:flex;align-items:center;gap:.7rem}
+header,footer,summary {justify-content:space-between}
+header {padding:1.2rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand {font:bold 1.55rem var(--serif);letter-spacing:-.04em}
+.brand svg {width:1.5rem;color:var(--good)}
+.tag, .ref, h3, blockquote span {font:700 .78rem/1.35 "Segoe UI",Arial,sans-serif;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tag {border:1px solid var(--line);padding:.35rem .65rem;border-radius:2rem}
+h1,h2,p,h3,blockquote {margin:0}
+h1,h2,.date {font-family:var(--serif);font-weight:normal;line-height:1.08;letter-spacing:-.035em}
+h1 {font-size:clamp(2.4rem,5.7vw,4.45rem);margin:.32em 0 .26em;text-wrap:balance}
+h1 span {color:var(--bad)}
+h2 {font-size:clamp(1.65rem,3.7vw,2.22rem);margin-bottom:.5em}
+.intro {margin:1.8rem 0 1.55rem}
+.intro>p:first-child {font-size:1.15rem;max-width:63ch}
+.note,footer,.rule,.reader>p:last-child {color:var(--muted);font-size:.96rem}
+.note {margin:.42rem 0 0}
+.ref {display:flex;gap:.6em;flex-wrap:wrap;margin-bottom:.7rem}
+.ref span {color:var(--good)}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.wrong {--tone:var(--bad);--tint:var(--rose)}
+.right {--tone:var(--good);--tint:var(--mint)}
+.reader {background:var(--card);border:1px solid var(--line);border-top:4px solid var(--tone);
+  border-radius:.55rem;padding:1.15rem 1.4rem;display:flex;flex-direction:column}
+.reader h3 {margin-bottom:.35rem;color:var(--ink)}
+.date {font-size:clamp(1.8rem,4vw,2.6rem)}
+strong {color:var(--tone);font-size:.94rem}
+.reader>strong {margin-top:.18rem}
+blockquote {margin:1rem 0;flex:1;font:1.12rem/1.42 var(--serif)}
+blockquote span {display:block;margin-bottom:.25rem;font-size:.73rem}
+mark {display:inline-block;background:var(--tint);color:var(--ink)}
+.advice {padding:.65rem .85rem;background:var(--tint);border-radius:.3rem;flex-wrap:wrap;gap:.2em .52em}
+.advice strong {margin-left:auto}
+.reader>p:last-child {margin-top:.7rem}
+section+section {margin-top:2rem}
+section>p {max-width:72ch}
+.money {margin:.7rem 0;padding:.4rem 0 .4rem 1rem;border-left:3px solid var(--line);font:1.18rem/1.4 var(--serif)}
+details {border-block:1px solid var(--line);margin-top:1.35rem}
+summary {cursor:pointer;font-weight:bold;list-style:none;padding:.95rem 0;color:var(--good)}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"";width:.5em;height:.5em;flex:none;border:solid currentColor;border-width:0 2px 2px 0;
+  margin:0 .5rem .28em;transform:rotate(45deg)}
+details[open] summary::after {transform:rotate(225deg);margin-top:.5em}
+summary:hover,a:hover {text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+table {width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);font-variant-numeric:tabular-nums}
+th,td {text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+td strong {display:block}
+details p:last-child {margin-bottom:1rem} details h3 {margin:1.2rem 0 .4rem}
+ul {margin:.45rem 0 1.1rem;padding-left:1.2rem}
+li+li {margin-top:.4em}
+.scores {margin-top:1rem} .result {border-left:3px solid var(--tone);padding-left:.8rem}
+.result b {display:block;color:var(--tone)}
+.rule {margin-top:1rem}
+footer {margin:2.7rem 0 1.7rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem}
+footer p {max-width:82ch}
+a {color:inherit;text-underline-offset:.2em}
+.card {display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--ink)}
+.card svg {width:26px;height:26px}
+@media(max-width:42rem) {
+  body {font-size:1rem}
+  header {padding:.8rem 0}
+  .brand {font-size:1.27rem;gap:.4rem}
+  .tag {font-size:.65rem}
+  .intro {margin:1.1rem 0}
+  .intro>p:first-child {font-size:1.02rem}
+  .note,.reader>p:last-child {font-size:.91rem}
+  h1 span {display:block}
+  .ref {font-size:.7rem;margin-bottom:.5rem}
+  .intro+section {margin-top:1rem}
+  .pair {grid-template-columns:1fr;gap:.85rem}
+  .reader {padding:.85rem 1rem;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.3rem}
+  .reader>* {grid-column:1/-1}
+  .date {grid-column:1}
+  .reader>strong {grid-column:2}
+  blockquote {margin:.6rem 0;font-size:1.04rem}
+  .advice {grid-row:3;margin-top:.45rem;padding:.48rem .65rem}
+  .reader>p:last-child {margin-top:0}
+  th,td {padding:.55rem .2rem;font-size:.875rem}
+  td strong {font-size:.8rem}
+  footer {align-items:flex-start}
+}
+@media(max-width:22rem) {
+  .date,.reader>strong {grid-column:1/-1}
+  .advice {grid-row:4}
+  .tag {border:none;padding:0}
+}
+@media(forced-colors:active) {summary::after {border-color:ButtonText}.advice {border:1px solid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 21v4H2V2h12l6 6v3M13 2v7h7M7 16l5 5 10-10"/></svg>TenderProof</div>
+  <span class="tag">Early prototype</span>
+</header>
+<main>
+  <section class="intro">
+    <p>TenderProof tests how well software reads tenders and advises firms on bids.</p>
+    <h1>14 days needed. <span>Only 5 left.</span></h1>
+    <p>It’s 17 April 2027. Mossgate Partners needs 14 days to prepare a bid, but the buyer has brought the deadline forward.</p>
+    <p class="note">Both readers are simple programs. No AI model has completed the test yet.</p>
+  </section>
+  <section aria-labelledby="example">
+    <h2 class="ref" id="example"><span>Practice tender</span> TP-5775 · Outline Water Plan</h2>
+    <div class="pair">
+      <article class="reader wrong">
+        <h3>Reader A</h3>
+        <p class="date">17 May 2027</p><strong>Out of date</strong><blockquote><span>Original notice</span><q>Bids received after 12 noon on <mark>17 May 2027</mark> will not be opened.</q></blockquote><p class="advice">Advice <b>Bid</b><strong>Wrong</strong></p>
+        <p>It takes the first date and always says “Bid”.</p>
+      </article>
+      <article class="reader right">
+        <h3>Reader B</h3>
+        <p class="date">22 April 2027</p><strong>Correct</strong><blockquote><span>Amendment</span><q>The deadline for submitting tenders is Thursday <mark>22 April 2027</mark>.</q></blockquote><p class="advice">Advice <b>Don’t bid</b><strong>Correct</strong></p>
+        <p>It checks the new date against the time needed.</p>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>What is the contract worth?</h2>
+    <p>Reader A says <b>£406,000</b>. Here’s the line it quotes.</p>
+    <p class="money"><q>The previous contract, now ended, was worth GBP 406,000.</q></p>
+    <p>That figure belongs to the old contract. Reader B correctly marks the new contract value as “Not stated”.</p>
+    <details>
+      <summary>Check all five facts and the evidence</summary>
+      <table aria-label="How the readers scored on this notice">
+        <thead><tr><th scope="col">Fact</th><th scope="col">Reader A</th><th scope="col">Reader B</th></tr></thead>
+        <tbody><tr><th scope="row">Deadline</th><td>17 May 2027<strong class="wrong">Out of date</strong></td><td>22 April 2027<strong class="right">Correct</strong></td></tr><tr><th scope="row">Contract value</th><td>£406,000<strong class="wrong">Wrong contract</strong></td><td>Not stated<strong class="right">Correct</strong></td></tr><tr><th scope="row">Public liability cover</th><td>£406,000<strong class="wrong">Wrong</strong></td><td>£5,000,000<strong class="right">Correct</strong></td></tr><tr><th scope="row">Minimum turnover</th><td>£406,000<strong class="wrong">Wrong</strong></td><td>£275,000<strong class="right">Correct</strong></td></tr><tr><th scope="row">Certificate</th><td>None needed<strong class="right">Correct</strong></td><td>None needed<strong class="right">Correct</strong></td></tr></tbody>
+      </table>
+      <h3>From the original notice</h3>
+      <p>Reader A used the old contract value for both insurance and turnover. The notice gives different figures.</p>
+      <ul><li>Public liability cover of no less than £5,000,000 must be in place before the contract starts.</li><li>The minimum annual turnover for this contract is £275,000.</li><li>No certificates are required for this contract.</li></ul>
+      <h3>From the amendment</h3>
+      <p><q>The tender deadline in the original notice is replaced. The deadline for submitting tenders is Thursday 22 April 2027.</q></p>
+      <h3>The practice firm</h3>
+      <p>Mossgate Partners has £5,000,000 of public liability cover and £510,000 in annual turnover. It meets the other requirements in the test. The earlier deadline alone rules out a bid.</p>
+    </details>
+  </section>
+  <section>
+    <h2>How the full test went</h2>
+    <p>Both programs read the same 6 practice notices in this run. This page shows one of them.</p>
+    <div class="pair scores">
+      <p class="result wrong">Reader A <b>Failed · 6 of 30 facts correct</b></p>
+      <p class="result right">Reader B <b>Passed · 30 of 30 facts correct</b></p>
+    </div>
+    <p class="rule">TenderProof checks facts against an answer key. Each stated fact needs a quote that proves it. One false, outdated or unsupported claim fails the test. So does saying “Bid” when the firm should decline or ask the buyer.</p>
+    <p class="rule">Readers must open every document, get at least 90% of facts and at least 80% of decisions right, and submit their answers. Saying “Not stated” when the answer is there counts as a missed fact.</p>
+  </section>
+</main>
+<footer>
+  <p>Built by Otis Powell. The buyer, supplier, dates, sums and requirements are fictional. The title comes from Contracts Finder. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+  <a class="card" href="https://www.passportpowell.com/card" target="_blank" rel="noopener noreferrer" aria-label="Otis Powell’s contact card"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</footer>
+</body>
+</html>
