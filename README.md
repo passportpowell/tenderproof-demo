@@ -4,7 +4,7 @@
 
 TenderProof is a reading test for AI tender tools. It asks five questions about each practice tender, checks the answers against the documents, and checks the advice on whether to bid. One false or unproven answer fails the test.
 
-On 30 December 2026 I gave six AI models the same 60 practice tenders. The page shows their real replies on six of them, and the results for all 60. You can also read a tender and decide for yourself.
+On 30 December 2026 I gave six AI models the same 60 practice tenders. The page shows their real replies on all 60, and how each was marked. You can also ask a tender questions, or decide for yourself. The answers to your questions are looked up in the tender; no AI writes them.
 
 | Model | Tests passed, full instructions | Tests passed, short instructions |
 |---|---|---|
